@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Туберкулёз — Клинические рекомендации 2025</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0d3b66;
+            --primary-l: #1a5276;
+            --secondary: #0ea5e9;
+            --accent-g: #10b981;
+            --accent-r: #ef4444;
+            --accent-o: #f59e0b;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --border: #e2e8f0;
+            --text-d: #1e293b;
+            --text-m: #64748b;
+            --text-l: #94a3b8;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Source Sans 3', system-ui, sans-serif; background: var(--bg); color: var(--text-d); line-height: 1.6; }
+        h1, h2, h3 { font-family: 'Nunito', sans-serif; }
+        .site-header { background: linear-gradient(135deg, #0d3b66 0%, #0ea5e9 100%); color: #fff; padding: 3rem 1.5rem 2.5rem; position: relative; overflow: hidden; }
+        .site-header::after { content: ""; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='20' cy='20' r='16'/%3E%3C/g%3E%3C/svg%3E"); }
+        .header-inner { max-width: 900px; margin: 0 auto; position: relative; z-index: 1; }
+        .header-kicker { display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(255,255,255,0.15); padding: 0.3rem 0.9rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-bottom: 1rem; }
+        .site-header h1 { font-size: 2rem; font-weight: 900; line-height: 1.2; margin-bottom: 0.5rem; }
+        .header-meta { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; opacity: 0.85; }
+        .header-meta span { display: flex; align-items: center; gap: 0.4rem; }
+        .health-bar-wrap { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0.75rem 1.5rem; position: sticky; top: 0; z-index: 90; box-shadow: 0 1px 6px rgba(13,59,102,0.06); }
+        .health-bar-inner { max-width: 900px; margin: 0 auto; display: flex; align-items: center; gap: 1rem; }
+        .health-label { font-size: 0.8rem; color: var(--text-m); white-space: nowrap; display: flex; align-items: center; gap: 0.4rem; }
+        .health-track { flex: 1; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+        .health-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ef4444, #f59e0b, #10b981); border-radius: 4px; transition: width 0.6s ease; }
+        .health-pct { font-weight: 700; font-size: 0.85rem; color: var(--accent-g); min-width: 2.5rem; text-align: right; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+        .section-header { display: flex; align-items: center; gap: 0.75rem; margin: 1.25rem 1.25rem; }
+        .section-icon { width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.1rem; flex-shrink: 0; }
+        .section-title { font-family: 'Nunito', sans-serif; font-size: 1.3rem; font-weight: 800; color: var(--primary); }
+        .principles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .principle-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem; position: relative; overflow: hidden; transition: box-shadow 0.2s, transform 0.2s; }
+        .principle-card:hover { box-shadow: 0 4px 20px rgba(13,59,102,0.1); transform: translateY(-2px); }
+        .principle-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+        .principle-card:nth-child(1)::before { background: var(--primary); }
+        .principle-card:nth-child(2)::before { background: var(--secondary); }
+        .principle-tag { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.25rem 0.65rem; border-radius: 20px; margin-bottom: 0.75rem; }
+        .principle-card:nth-child(1) .principle-tag { background: rgba(13,59,102,0.08); color: var(--primary); }
+        .principle-card:nth-child(2) .principle-tag { background: rgba(14,165,233,0.1); color: var(--secondary); }
+        .principle-card h3 { font-family: 'Nunito', sans-serif; font-size: 1.05rem; font-weight: 800; margin-bottom: 0.5rem; }
+        .principle-card p { font-size: 0.9rem; color: var(--text-m); }
+        .regimen-table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 14px; overflow: hidden; box-shadow: 0 1px 6px rgba(13,59,102,0.06); margin-bottom: 2rem; font-size: 0.9rem; }
+        .regimen-table thead th { background: var(--primary); color: #fff; padding: 1rem 1.5rem; text-align: left; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.02em; }
+        .regimen-table thead th:nth-child(2) { text-align: center; }
+        .regimen-table tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
+        .regimen-table tbody tr:last-child { border-bottom: none; }
+        .regimen-table tbody tr:hover { background: rgba(14,165,233,0.04); }
+        .regimen-table td { padding: 1rem 1.5rem; vertical-align: middle; }
+        .regimen-table td.duration-cell { text-align: center; white-space: nowrap; width: 1%; }
+        .regimen-name { font-weight: 700; color: var(--primary); font-size: 0.9rem; }
+        .regimen-sub { font-size: 0.78rem; color: var(--text-m); margin-top: 0.2rem; }
+        .duration-pill { display: inline-block; padding: 0.4rem 0.85rem; border-radius: 20px; font-size: 0.78rem; font-weight: 700; line-height: 1.2; background: rgba(14,165,233,0.1); color: var(--secondary); }
+        .duration-pill.long { background: rgba(239,68,68,0.1); color: var(--accent-r); }
+        .info-box { background: #e3f2fd; border-radius: 8px; padding: 0.75rem; margin-top: 1rem; font-size: 0.85rem; border-left: 4px solid var(--primary); }
+        .indications-box { background: #e8f5e9; border-radius: 8px; padding: 1rem 1.25rem; margin: 1rem 0; border-left: 4px solid var(--accent-g); }
+        .contra-box { background: #ffebee; border-radius: 8px; padding: 1rem 1.25rem; margin: 1rem 0; border-left: 4px solid var(--accent-r); }
+        .indications-box ul, .contra-box ul { margin: 0.5rem 0 0; padding-left: 1.5rem; list-style-position: outside; }
+        .indications-box li, .contra-box li { margin-bottom: 0.35rem; padding-left: 0.25rem; }
+        .indications-box li:last-child, .contra-box li:last-child { margin-bottom: 0; }
+        .accordion-item { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 0.75rem; box-shadow: 0 1px 4px rgba(13,59,102,0.05); }
+        .accordion-trigger { width: 100%; background: none; border: none; padding: 1rem 1.25rem; display: flex; align-items: center; gap: 0.75rem; cursor: pointer; text-align: left; transition: background 0.15s; font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 800; color: var(--text-d); }
+        .accordion-trigger:hover { background: rgba(14,165,233,0.04); }
+        .accordion-trigger.open { background: rgba(14,165,233,0.06); }
+        .trigger-icon { width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.9rem; }
+        .trigger-icon.se { background: rgba(16,185,129,0.12); color: var(--accent-g); }
+        .trigger-icon.hr { background: rgba(245,158,11,0.12); color: var(--accent-o); }
+        .trigger-icon.mdr { background: rgba(14,165,233,0.12); color: var(--secondary); }
+        .trigger-icon.pre { background: rgba(168,85,247,0.12); color: #a855f7; }
+        .trigger-icon.xdr { background: rgba(239,68,68,0.12); color: var(--accent-r); }
+        .trigger-text { flex: 1; }
+        .trigger-title { display: block; }
+        .trigger-sub { font-size: 0.78rem; color: var(--text-m); font-weight: 600; margin-top: 0.15rem; }
+        .chevron { color: var(--text-l); transition: transform 0.25s; font-size: 0.85rem; margin-left: auto; }
+        .accordion-trigger.open .chevron { transform: rotate(180deg); }
+        .accordion-body { display: none; padding: 0 1.25rem 1.25rem; }
+        .accordion-body.open { display: block; }
+        .drug-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 1rem; margin: 1rem 0; }
+        .drug-card { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; }
+        .drug-card.highlighted { border-color: var(--accent-g); background: #e8f5e9; }
+        .drug-name { font-weight: 700; color: var(--primary); margin-bottom: 0.5rem; }
+        .game-container { background: linear-gradient(135deg, #fff8e1 0%, #fff3e0 100%); border-radius: 10px; padding: 1.25rem; margin-top: 1rem; border: 2px dashed var(--accent-o); }
+        .game-title { font-weight: 700; color: var(--accent-o); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+        .patient-card { background: white; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; border-left: 4px solid var(--primary); }
+        .patient-label { font-size: 0.8rem; color: var(--text-m); margin-bottom: 0.25rem; }
+        .patient-info { font-weight: 600; color: var(--primary); }
+        .drug-cards-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+        .game-drug-card { background: white; border: 2px solid var(--border); border-radius: 8px; padding: 0.75rem 1rem; cursor: pointer; transition: all 0.2s; font-weight: 600; font-size: 0.9rem; }
+        .game-drug-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+        .game-drug-card.correct { background: #c8e6c9; border-color: var(--accent-g); animation: pulse-green 0.5s; }
+        .game-drug-card.incorrect { background: #ffcdd2; border-color: var(--accent-r); animation: shake 0.5s; }
+        @keyframes pulse-green { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
+        @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+        .game-feedback { margin-top: 1rem; padding: 0.75rem; border-radius: 8px; font-weight: 600; display: none; }
+        .game-feedback.show { display: block; animation: fadeIn 0.3s; }
+        .game-feedback.correct { background: #c8e6c9; color: var(--accent-g); border: 2px solid var(--accent-g); }
+        .game-feedback.incorrect { background: #ffcdd2; color: var(--accent-r); border: 2px solid var(--accent-r); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        .simulator-container { background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); border-radius: 12px; padding: 1.5rem; margin-top: 1.5rem; }
+        .round-selector { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; justify-content: center; }
+        .round-btn { padding: 0.6rem 1.2rem; border: 2px solid var(--accent-g); background: white; border-radius: 20px; cursor: pointer; font-weight: 600; color: var(--accent-g); transition: all 0.2s; }
+        .round-btn.active { background: var(--accent-g); color: white; }
+        .round-content { display: none; }
+        .round-content.active { display: block; }
+        .quiz-card { background: white; border-radius: 10px; padding: 1.25rem; margin-bottom: 1rem; box-shadow: 0 2px 8px rgba(13,59,102,0.1); }
+        .quiz-number { background: var(--accent-g); color: white; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; margin-right: 0.5rem; }
+        .quiz-question { font-weight: 600; color: var(--text-d); margin-bottom: 1rem; display: flex; align-items: flex-start; flex-wrap: wrap; }
+        .quiz-options { display: flex; flex-direction: column; gap: 0.5rem; }
+        .quiz-option { padding: 0.85rem 1rem; border: 2px solid var(--border); border-radius: 10px; cursor: pointer; transition: all 0.2s; background: var(--bg); }
+        .quiz-option:hover { border-color: var(--primary); background: #e3f2fd; }
+        .quiz-option.correct { border-color: var(--accent-g); background: #dcfce7; }
+        .quiz-option.incorrect { border-color: var(--accent-r); background: #fee2e2; }
+        .quiz-result { margin-top: 0.75rem; padding: 0.75rem; border-radius: 8px; font-weight: 600; display: none; }
+        .quiz-result.show { display: block; }
+        .quiz-result.correct { background: #c8e6c9; color: var(--accent-g); border: 2px solid var(--accent-g); }
+        .quiz-result.incorrect { background: #ffcdd2; color: var(--accent-r); border: 2px solid var(--accent-r); }
+        .next-round-btn { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin: 1.5rem auto 0; padding: 0.7rem 1.5rem; background: var(--primary); color: white; border: none; border-radius: 30px; font-weight: 600; cursor: pointer; transition: all 0.3s; width: fit-content; }
+        .next-round-btn:hover { background: var(--secondary); transform: scale(1.02); }
+        .consultation-group { margin-bottom: 1.5rem; clear: both; }
+        .consultation-group:last-of-type { margin-bottom: 0; }
+        .phone-call-card { background: #f0f9ff; border: 2px solid var(--secondary); border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 0; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 1rem; position: relative; z-index: 1; }
+        .phone-call-card:hover { background: #e0f2fe; border-color: var(--primary); }
+        .phone-icon { width: 48px; height: 48px; background: linear-gradient(135deg, #10b981, #059669); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: white; flex-shrink: 0; }
+        .phone-text { flex: 1; font-weight: 600; display: flex; flex-direction: column; justify-content: center; gap: 0.4rem; line-height: 1.4; }
+        .phone-badge { display: inline-block; align-self: flex-start; background: rgba(239,68,68,0.1); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.7rem; color: var(--accent-r); font-weight: 700; }
+        .popup-symptom { display: none; background: var(--bg); padding: 1.25rem; border-radius: 12px; margin-top: 0.75rem; margin-bottom: 0; border-left: 4px solid var(--accent-o); animation: slideDown 0.3s ease; position: relative; z-index: 2; }
+        .popup-symptom.show { display: block; }
+        .popup-symptom .quiz-options { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 0.5rem; }
+        .popup-symptom .quiz-opt { padding: 0.85rem 1rem; border: 2px solid var(--border); border-radius: 10px; cursor: pointer; transition: all 0.2s; background: var(--surface); font-family: inherit; font-size: 0.9rem; font-weight: 600; text-align: left; width: 100%; }
+        .popup-symptom .quiz-opt:hover { border-color: var(--primary); background: #e3f2fd; }
+        .popup-symptom .quiz-opt.correct { border-color: var(--accent-g); background: #dcfce7; }
+        .popup-symptom .quiz-opt.incorrect { border-color: var(--accent-r); background: #fee2e2; }
+        .popup-symptom .info-box { margin-top: 1rem; margin-bottom: 0; }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        .pharmacy-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px,1fr)); gap: 0.75rem; margin-top: 1rem; margin-bottom: 2.5rem; }
+        .section-header.spaced-top { margin-top: 2.5rem; }
+        .pharmacy-item { background: var(--bg); border-radius: 10px; padding: 0.75rem; display: flex; align-items: center; gap: 0.6rem; cursor: pointer; transition: all 0.2s; border: 1px solid var(--border); }
+        .pharmacy-item:hover { background: #e3f2fd; border-color: var(--primary); }
+        .pharmacy-icon { width: 32px; height: 32px; background: var(--primary); color: white; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; flex-shrink: 0; }
+        .pharmacy-name { font-weight: 600; font-size: 0.8rem; }
+        .pharmacy-name small { font-size: 0.65rem; color: var(--text-m); font-weight: 400; display: block; }
+        .organ-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: 1rem; margin-top: 1rem; }
+        .organ-card { background: var(--bg); border-radius: 12px; padding: 1rem; text-align: center; cursor: pointer; transition: all 0.2s; border: 2px solid transparent; }
+        .organ-card:hover { transform: translateY(-3px); box-shadow: 0 4px 15px rgba(13,59,102,0.15); border-color: var(--primary); }
+        .organ-card.active { border-color: var(--primary); background: #e3f2fd; }
+        .organ-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+        .organ-name { font-weight: 700; color: var(--primary); margin-bottom: 0.25rem; font-size: 0.9rem; }
+        .organ-drugs { font-size: 0.65rem; color: var(--text-m); }
+        .organ-detail { margin-top: 1rem; padding: 1rem; background: white; border-radius: 8px; border: 2px solid var(--primary); display: none; max-height: 500px; overflow-y: auto; }
+        .organ-detail.show { display: block; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 1000; opacity: 0; visibility: hidden; transition: all 0.3s; }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal { background: white; border-radius: 20px; max-width: 500px; width: 90%; transform: scale(0.9); transition: transform 0.3s; box-shadow: 0 20px 40px rgba(0,0,0,0.2); overflow: hidden; max-height: 80vh; overflow-y: auto; }
+        .modal-overlay.active .modal { transform: scale(1); }
+        .modal-header { padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); background: var(--primary); color: white; position: sticky; top: 0; }
+        .modal-title { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1.2rem; }
+        .modal-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: white; padding: 0.25rem; line-height: 1; }
+        .modal-close:hover { opacity: 0.7; }
+        .modal-body { padding: 1.5rem; }
+        .congrats-section { background: linear-gradient(135deg, #fff9e6 0%, #ffe680 50%, #e6f7ff 100%); border-radius: 20px; padding: 2rem; margin-top: 2rem; border: 3px solid var(--accent-o); box-shadow: 0 8px 30px rgba(255,170,0,0.2); display: none; text-align: center; }
+        .congrats-header { font-family: "Nunito", sans-serif; font-size: 1.8rem; font-weight: 900; color: var(--primary); margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+        .congrats-message { font-size: 1.3rem; font-weight: 600; text-align: center; color: var(--text-d); margin: 1rem 0; line-height: 1.5; }
+        .restart-btn { display: block; margin: 1.5rem auto 0; padding: 0.85rem 2.5rem; background: linear-gradient(135deg, var(--accent-g), #00AA55); color: white; border: none; border-radius: 30px; font-weight: 800; font-size: 1.1rem; cursor: pointer; transition: all 0.3s; }
+        .restart-btn:hover { background: linear-gradient(135deg, #00AA55, #008844); transform: scale(1.05); }
+        footer { background: linear-gradient(135deg, #0d3b66, #0ea5e9); color: white; padding: 1.5rem; text-align: center; margin-top: 2rem; border-radius: 0 0 20px 20px; }
+        @media (max-width:768px){ .site-header h1{font-size:1.5rem} .container{padding:1rem} .pharmacy-grid{grid-template-columns:repeat(2,1fr)} .organ-grid{grid-template-columns:repeat(2,1fr)} .round-selector{justify-content:center} }
+        @media (max-width:480px){ .site-header h1{font-size:1.2rem} .pharmacy-grid{grid-template-columns:1fr} .organ-grid{grid-template-columns:1fr} }
+    </style>
+</head>
+<body>
+<header class="site-header"><div class="header-inner"><div class="header-kicker"><i class="fas fa-check-circle"></i> Клинические рекомендации 2025</div><h1>Лечение туберкулёза:<br>режимы, препараты, побочные эффекты</h1><div class="header-meta"><span><i class="fas fa-user-md"></i> Фтизиатрия</span><span><i class="fas fa-book-medical"></i> Интерактивный курс</span><span><i class="fas fa-star"></i> Обновлено 2025</span></div></div></header>
+<div class="health-bar-wrap"><div class="health-bar-inner"><div class="health-label"><i class="fas fa-heartbeat"></i> Шкала здоровья пациентов</div><div class="health-track"><div class="health-fill" id="healthFill"></div></div><div class="health-pct"><span id="healthVal">0</span>%</div></div></div>
+<main class="container">
+    <div class="section-header"><div class="section-icon"><i class="fas fa-lightbulb"></i></div><h2 class="section-title">Два главных принципа</h2></div>
+    <div class="principles-grid"><div class="principle-card"><div class="principle-tag"><i class="fas fa-layer-group"></i> Всегда комбинация</div><h3>Минимум 4 препарата</h3><p>Монотерапия приводит к быстрой лекарственной устойчивости.</p></div><div class="principle-card"><div class="principle-tag"><i class="fas fa-clock"></i> Всегда долго</div><h3>Стандартные и короткие схемы — от 4 до 6 месяцев</h3><p>Короткие схемы 2025: BPaLM / BPaL — 6 месяцев. Длинные схемы (ШЛУ) — 18–24 месяца.</p></div></div>
+
+    <!-- Таблица режимов -->
+    <div class="section-header"><div class="section-icon"><i class="fas fa-table"></i></div><h2 class="section-title">Режимы терапии — обзор (2025)</h2></div>
+    <table class="regimen-table"><thead><tr><th>Режим</th><th>Длительность</th><th>Описание</th></tr></thead><tbody>
+        <tr><td class="regimen-name">Лекарственно-чувствительный туберкулёз (HRZE → HR)</td><td class="duration-cell"><span class="duration-pill">6 месяцев</span></td><td>Впервые выявленный, чувствительность к рифампицину сохранена. Изониазид + Рифампицин + Пиразинамид + Этамбутол</td></tr>
+        <tr><td class="regimen-name">Лекарственно-чувствительный туберкулёз (короткий) (H+Rpt+Z+Mfx → H+Rpt+Mfx)</td><td class="duration-cell"><span class="duration-pill">4 месяца</span></td><td>Впервые выявленный, CD4+ ≥100, чувствительность к изониазиду, рифампицину, левофлоксацину и моксифлоксацину. Изониазид + Рифапентин (1200 мг/сут) + Пиразинамид + Моксифлоксацин</td></tr>
+        <tr><td class="regimen-name">Изониазид-резистентный туберкулёз (R+Z+E+Lfx → R+Z+E)</td><td class="duration-cell"><span class="duration-pill">6 месяцев</span></td><td>Устойчивость только к изониазиду, рифампицин работает. Рифампицин + Пиразинамид + Этамбутол + Левофлоксацин</td></tr>
+        <tr><td class="regimen-name">МЛУ туберкулёз — BPaLM</td><td class="duration-cell"><span class="duration-pill">6 месяцев</span></td><td>Устойчивость к изониазиду и рифампицину, <strong>при сохранённой чувствительности к левофлоксацину и моксифлоксацину</strong>. Бедаквилин + Деламанид + Линезолид + Моксифлоксацин</td></tr>
+        <tr><td class="regimen-name">Пре-ШЛУ туберкулёз — BPaL</td><td class="duration-cell"><span class="duration-pill">6 месяцев</span></td><td>МЛУ + устойчивость к левофлоксацину и моксифлоксацину (исключены оба). Бедаквилин + Деламанид + Линезолид (без фторхинолонов)</td></tr>
+        <tr><td class="regimen-name">ШЛУ туберкулёз</td><td class="duration-cell"><span class="duration-pill long">≥ 18 месяцев</span></td><td>Пре-ШЛУ + устойчивость к бедаквилину или линезолиду. Индивидуальный подбор</td></tr>
+    </tbody>
+    </table>
+
+    <!-- Аккордеоны с полными описаниями режимов -->
+    <div class="accordion-item"><button class="accordion-trigger" onclick="toggleAcc(this)"><div class="trigger-icon se"><i class="fas fa-shield-heart"></i></div><div class="trigger-text"><span class="trigger-title">Лекарственно-чувствительный туберкулёз</span><span class="trigger-sub">Изониазид + Рифампицин + Пиразинамид + Этамбутол · 6 месяцев</span></div><i class="fas fa-chevron-down chevron"></i></button>
+    <div class="accordion-body"><div class="drug-info-grid"><div class="drug-card"><div class="drug-name">Интенсивная фаза (2 месяца)</div><div>Изониазид (H) + Рифампицин (R) + Пиразинамид (Z) + Этамбутол (E)</div></div><div class="drug-card"><div class="drug-name">Поддерживающая фаза (4 месяца)</div><div>Изониазид (H) + Рифампицин (R)</div></div></div>
+        <div class="indications-box"><strong><i class="fas fa-clipboard-list"></i> Показания:</strong><ul><li>Впервые выявленный туберкулёз лёгких</li><li>Подтверждённая чувствительность к изониазиду (H) и рифампицину (R)</li></ul></div>
+        <div class="contra-box"><strong><i class="fas fa-ban"></i> Противопоказания:</strong><ul><li>Устойчивость к изониазиду (H) или рифампицину (R)</li><li>Тяжёлая печёночная недостаточность</li></ul></div>
+        <div class="game-container"><div class="game-title"><i class="fas fa-gamepad"></i> Мини-игра: Собери стандартный режим</div><div class="patient-card"><div class="patient-info">Мужчина 35 лет, впервые выявленный туберкулёз, ПЦР без мутаций к рифампицину.</div></div><div class="drug-cards-row" id="game1Cards"></div><div class="game-feedback" id="game1Feedback"></div></div>
+    </div></div>
+
+    <div class="accordion-item"><button class="accordion-trigger" onclick="toggleAcc(this)"><div class="trigger-icon hr"><i class="fas fa-fire"></i></div><div class="trigger-text"><span class="trigger-title">Изониазид-резистентный туберкулёз</span><span class="trigger-sub">Рифампицин + Пиразинамид + Этамбутол + Левофлоксацин · 6 месяцев</span></div><i class="fas fa-chevron-down chevron"></i></button>
+    <div class="accordion-body"><div class="drug-info-grid"><div class="drug-card"><div class="drug-name">Интенсивная фаза (2 месяца)</div><div>Рифампицин (R) + Пиразинамид (Z) + Этамбутол (E) + Левофлоксацин (Lfx)</div></div><div class="drug-card"><div class="drug-name">Поддерживающая фаза (4 месяца)</div><div>Рифампицин (R) + Пиразинамид (Z) + Этамбутол (E)</div></div></div>
+        <div class="indications-box"><strong><i class="fas fa-clipboard-list"></i> Показания:</strong><ul><li>Подтверждённая устойчивость только к изониазиду (H)</li><li>Сохранённая чувствительность к рифампицину (R)</li></ul></div>
+        <div class="contra-box"><strong><i class="fas fa-ban"></i> Противопоказания:</strong><ul><li>Устойчивость к рифампицину (R)</li><li>Тяжёлая печёночная недостаточность</li></ul></div>
+        <div class="game-container"><div class="game-title"><i class="fas fa-gamepad"></i> Мини-игра: Собери режим при H-устойчивости</div><div class="patient-card"><div class="patient-info">Женщина 45 лет. Устойчивость только к изониазиду, чувствительность к рифампицину сохранена.</div></div><div class="drug-cards-row" id="game2Cards"></div><div class="game-feedback" id="game2Feedback"></div></div>
+    </div></div>
+
+    <div class="accordion-item"><button class="accordion-trigger" onclick="toggleAcc(this)"><div class="trigger-icon mdr"><i class="fas fa-dna"></i></div><div class="trigger-text"><span class="trigger-title">МЛУ туберкулёз — BPaLM (6 месяцев)</span><span class="trigger-sub">Бедаквилин + Деламанид + Линезолид + Моксифлоксацин</span></div><i class="fas fa-chevron-down chevron"></i></button>
+    <div class="accordion-body"><div class="drug-card highlighted"><div class="drug-name">Основной режим</div><div>Бедаквилин (Bdq) + Деламанид (Dlm) + Линезолид (Lzd) + Моксифлоксацин (Mfx) · 6 месяцев</div></div>
+        <div class="indications-box"><strong><i class="fas fa-clipboard-list"></i> Показания:</strong><ul><li>Устойчивость одновременно к изониазиду (H) и рифампицину (R) (МЛУ)</li><li><strong>Сохранённая чувствительность к левофлоксацину и моксифлоксацину</strong></li><li>Туберкулёз лёгких (не менингит, не костно-суставной, не диссеминированный)</li></ul></div>
+        <div class="contra-box"><strong><i class="fas fa-ban"></i> Противопоказания:</strong><ul><li>Устойчивость к левофлоксацину или моксифлоксацину</li><li>QTc >500 мс (относительное)</li><li>Тяжёлая печёночная недостаточность</li></ul></div>
+        <div class="game-container"><div class="game-title"><i class="fas fa-gamepad"></i> Мини-игра: Собери BPaLM</div><div class="patient-card"><div class="patient-info">Мужчина 50 лет. МЛУ, чувствительность к левофлоксацину и моксифлоксацину сохранена.</div></div><div class="drug-cards-row" id="game3Cards"></div><div class="game-feedback" id="game3Feedback"></div></div>
+    </div></div>
+
+    <div class="accordion-item"><button class="accordion-trigger" onclick="toggleAcc(this)"><div class="trigger-icon pre"><i class="fas fa-exclamation-triangle"></i></div><div class="trigger-text"><span class="trigger-title">Пре-ШЛУ туберкулёз — BPaL (6 месяцев)</span><span class="trigger-sub">Бедаквилин + Деламанид + Линезолид · без фторхинолонов</span></div><i class="fas fa-chevron-down chevron"></i></button>
+    <div class="accordion-body"><div class="drug-card highlighted"><div class="drug-name">Основной режим</div><div>Бедаквилин (Bdq) + Деламанид (Dlm) + Линезолид (Lzd)</div><div style="color:var(--accent-r);"><i class="fas fa-ban"></i> Левофлоксацин и моксифлоксацин исключены — устойчивость к обоим!</div></div>
+        <div class="indications-box"><strong><i class="fas fa-clipboard-list"></i> Показания:</strong><ul><li>МЛУ + устойчивость к левофлоксацину и моксифлоксацину</li><li>Туберкулёз лёгких (не менингит, не костно-суставной)</li></ul></div>
+        <div class="info-box"><i class="fas fa-info-circle"></i> <strong>Альтернативный режим (если деламанид недоступен):</strong> Бедаквилин + Линезолид + Клофазимин + Пиразинамид · 9 месяцев</div>
+        <div class="game-container"><div class="game-title"><i class="fas fa-gamepad"></i> Мини-игра: Собери BPaL</div><div class="patient-card"><div class="patient-info">Женщина 30 лет. Пре-ШЛУ (устойчивость к изониазиду, рифампицину, левофлоксацину и моксифлоксацину).</div></div><div class="drug-cards-row" id="game4Cards"></div><div class="game-feedback" id="game4Feedback"></div></div>
+    </div></div>
+
+    <div class="accordion-item"><button class="accordion-trigger" onclick="toggleAcc(this)"><div class="trigger-icon xdr"><i class="fas fa-skull-crossbones"></i></div><div class="trigger-text"><span class="trigger-title">ШЛУ туберкулёз (≥18 месяцев)</span><span class="trigger-sub">Индивидуальный подбор</span></div><i class="fas fa-chevron-down chevron"></i></button>
+    <div class="accordion-body"><div class="drug-card"><div class="drug-name">Индивидуальный подбор</div><div><strong>Группа A:</strong> Линезолид (Lzd), левофлоксацин и моксифлоксацин (если сохранена чувствительность)<br><strong>Группа B:</strong> Циклосерин (Cs) или Теризидон (Trd), Клофазимин (Cfz)<br><strong>Группа C:</strong> Деламанид (Dlm), Пиразинамид (Z), Этамбутол (E), Протионамид (Pto), Карбапенемы</div></div>
+        <div class="indications-box"><strong><i class="fas fa-clipboard-list"></i> Показания:</strong><ul><li>Пре-ШЛУ + устойчивость к бедаквилину или линезолиду</li><li>Подтверждённая лекарственная устойчивость по данным ТЛЧ</li></ul></div>
+        <div class="game-container"><div class="game-title"><i class="fas fa-gamepad"></i> Мини-игра: Собери режим ШЛУ</div><div class="patient-card"><div class="patient-info">Мужчина 40 лет. Устойчивость к H, R, левофлоксацину, моксифлоксацину и бедаквилину. Чувствительность к линезолиду сохранена.</div></div><div class="drug-cards-row" id="game5Cards"></div><div class="game-feedback" id="game5Feedback"></div></div>
+    </div></div>
+
+    <!-- КЛИНИЧЕСКИЙ СИМУЛЯТОР (4 РАУНДА) -->
+    <div class="simulator-container"><div class="round-selector"><button class="round-btn active" onclick="showRound(1)">🔵 Раунд 1: Выбери режим</button><button class="round-btn" onclick="showRound(2)">🔷 Раунд 2: Собери схему</button><button class="round-btn" onclick="showRound(3)">🚩 Раунд 3: Красные флаги</button><button class="round-btn" onclick="showRound(4)">🩺 Раунд 4: Дифференциальная диагностика</button></div>
+        <div class="round-content active" id="round1"><div class="quiz-card"><div class="quiz-question"><span class="quiz-number">1</span> Мужчина 35 лет, впервые выявленный туберкулёз, мутаций к рифампицину нет. Какой режим?</div><div class="quiz-options"><div class="quiz-option" onclick="checkQuizAnswer(this,0,'A')">A) Режим лекарственно-чувствительного туберкулёза (Изониазид + Рифампицин + Пиразинамид + Этамбутол)</div><div class="quiz-option" onclick="checkQuizAnswer(this,0,'B')">B) Короткий режим МЛУ (BPaLM)</div><div class="quiz-option" onclick="checkQuizAnswer(this,0,'C')">C) Короткий режим пре-ШЛУ (BPaL)</div></div><div class="quiz-result" id="res0"></div></div><div class="quiz-card"><div class="quiz-question"><span class="quiz-number">2</span> Женщина 40 лет, рецидив, чувствительность к изониазиду и рифампицину сохранена. Какой режим?</div><div class="quiz-options"><div class="quiz-option" onclick="checkQuizAnswer(this,1,'A')">A) Стандартный режим (Изониазид + Рифампицин + Пиразинамид + Этамбутол)</div><div class="quiz-option" onclick="checkQuizAnswer(this,1,'B')">B) Короткий режим МЛУ (BPaLM)</div><div class="quiz-option" onclick="checkQuizAnswer(this,1,'C')">C) Режим изониазид-резистентного туберкулёза (Рифампицин + Пиразинамид + Этамбутол + Левофлоксацин)</div></div><div class="quiz-result" id="res1"></div></div><div class="quiz-card"><div class="quiz-question"><span class="quiz-number">3</span> Мужчина 45 лет, ВИЧ+ на ингибиторах протеазы, чувствительный туберкулёз. Какой режим?</div><div class="quiz-options"><div class="quiz-option" onclick="checkQuizAnswer(this,2,'A')">A) Стандартный режим с рифампицином. При необходимости — замена рифампицина на рифабутин</div><div class="quiz-option" onclick="checkQuizAnswer(this,2,'B')">B) Режим изониазид-резистентного туберкулёза</div><div class="quiz-option" onclick="checkQuizAnswer(this,2,'C')">C) Стандартный режим без рифампицина (только изониазид + этамбутол) — риск устойчивости</div></div><div class="quiz-result" id="res2"></div></div><div class="quiz-card"><div class="quiz-question"><span class="quiz-number">4</span> Мужчина 50 лет. МЛУ (устойчивость к изониазиду и рифампицину), чувствительность к левофлоксацину и моксифлоксацину сохранена. Какой режим?</div><div class="quiz-options"><div class="quiz-option" onclick="checkQuizAnswer(this,3,'A')">A) Режим лекарственно-чувствительного туберкулёза</div><div class="quiz-option" onclick="checkQuizAnswer(this,3,'B')">B) Короткий режим МЛУ (Бедаквилин + Деламанид + Линезолид + Моксифлоксацин — BPaLM)</div><div class="quiz-option" onclick="checkQuizAnswer(this,3,'C')">C) Короткий режим пре-ШЛУ (Бедаквилин + Деламанид + Линезолид — BPaL)</div></div><div class="quiz-result" id="res3"></div></div><div class="quiz-card"><div class="quiz-question"><span class="quiz-number">5</span> Женщина 30 лет. Устойчивость к изониазиду, рифампицину, левофлоксацину и моксифлоксацину. Какой режим?</div><div class="quiz-options"><div class="quiz-option" onclick="checkQuizAnswer(this,4,'A')">A) Режим лекарственно-чувствительного туберкулёза</div><div class="quiz-option" onclick="checkQuizAnswer(this,4,'B')">B) Короткий режим МЛУ (Бедаквилин + Деламанид + Линезолид + Моксифлоксацин — BPaLM)</div><div class="quiz-option" onclick="checkQuizAnswer(this,4,'C')">C) Короткий режим пре-ШЛУ (Бедаквилин + Деламанид + Линезолид — BPaL)</div></div><div class="quiz-result" id="res4"></div></div><button class="next-round-btn" onclick="showRound(2, event)"><i class="fas fa-arrow-right"></i> Перейти к Раунду 2</button></div>
+        <div class="round-content" id="round2"><div class="quiz-card"><div class="quiz-question"><span class="quiz-number">1</span> Режим лекарственно-чувствительного туберкулёза (интенсивная фаза). Какие 4 препарата?</div><div class="quiz-options"><div class="quiz-option" onclick="checkQuizAnswer(this,5,'A')">A) Изониазид + Рифампицин + Пиразинамид + Этамбутол</div><div class="quiz-option" onclick="checkQuizAnswer(this,5,'B')">B) Изониазид + Рифампицин + Пиразинамид + Левофлоксацин</div><div class="quiz-option" onclick="checkQuizAnswer(this,5,'C')">C) Рифампицин + Пиразинамид + Этамбутол + Бедаквилин</div><div class="quiz-option" onclick="checkQuizAnswer(this,5,'D')">D) Изониазид + Рифампицин + Этамбутол + Амикацин</div></div><div class="quiz-result" id="res5"></div></div><div class="quiz-card"><div class="quiz-question"><span class="quiz-number">2</span> Короткий режим пре-ШЛУ (BPaL). Какие 3 препарата?</div><div class="quiz-options"><div class="quiz-option" onclick="checkQuizAnswer(this,6,'A')">A) Бедаквилин + Деламанид + Моксифлоксацин</div><div class="quiz-option" onclick="checkQuizAnswer(this,6,'B')">B) Бедаквилин + Деламанид + Линезолид</div><div class="quiz-option" onclick="checkQuizAnswer(this,6,'C')">C) Бедаквилин + Линезолид + Моксифлоксацин</div><div class="quiz-option" onclick="checkQuizAnswer(this,6,'D')">D) Деламанид + Линезолид + Моксифлоксацин</div></div><div class="quiz-result" id="res6"></div></div><div class="quiz-card"><div class="quiz-question"><span class="quiz-number">3</span> Короткий режим МЛУ (BPaLM). Какие 4 препарата?</div><div class="quiz-options"><div class="quiz-option" onclick="checkQuizAnswer(this,7,'A')">A) Бедаквилин + Деламанид + Линезолид + Левофлоксацин</div><div class="quiz-option" onclick="checkQuizAnswer(this,7,'B')">B) Бедаквилин + Деламанид + Линезолид + Циклосерин</div><div class="quiz-option" onclick="checkQuizAnswer(this,7,'C')">C) Бедаквилин + Деламанид + Моксифлоксацин + Левофлоксацин</div><div class="quiz-option" onclick="checkQuizAnswer(this,7,'D')">D) Деламанид + Линезолид + Моксифлоксацин + Циклосерин</div></div><div class="quiz-result" id="res7"></div></div><button class="next-round-btn" onclick="showRound(3, event)"><i class="fas fa-arrow-right"></i> Перейти к Раунду 3</button></div>
+        <div class="round-content" id="round3"><div class="consultation-group"><div class="phone-call-card" onclick="toggleSymptom(0)"><div class="phone-icon"><i class="fas fa-phone-alt"></i></div><div class="phone-text"><strong>📞 Входящий звонок...</strong><br><span class="phone-badge">Срочно</span></div></div><div id="symptom0" class="popup-symptom"><div class="quiz-question"><span class="quiz-number">1</span> 👁 «Ухудшилось зрение, красный и зелёный цвета стали серыми» — какой препарат?</div><div class="quiz-options"><button class="quiz-opt" data-correct="true" data-qnum="8" onclick="handleFlagAnswer(this,8)">Этамбутол</button><button class="quiz-opt" data-correct="false" data-qnum="8" onclick="handleFlagAnswer(this,8)">Изониазид</button><button class="quiz-opt" data-correct="false" data-qnum="8" onclick="handleFlagAnswer(this,8)">Рифампицин</button></div><div class="quiz-result" id="res8"></div></div></div><div class="consultation-group"><div class="phone-call-card" onclick="toggleSymptom(1)"><div class="phone-icon"><i class="fas fa-phone-alt"></i></div><div class="phone-text"><strong>📞 Входящий звонок...</strong><br><span class="phone-badge">Срочно</span></div></div><div id="symptom1" class="popup-symptom"><div class="quiz-question"><span class="quiz-number">2</span> 🦶 «Онемение и похолодание конечностей» — какой препарат?</div><div class="quiz-options"><button class="quiz-opt" data-correct="false" data-qnum="9" onclick="handleFlagAnswer(this,9)">Линезолид</button><button class="quiz-opt" data-correct="true" data-qnum="9" onclick="handleFlagAnswer(this,9)">Изониазид</button><button class="quiz-opt" data-correct="false" data-qnum="9" onclick="handleFlagAnswer(this,9)">Пиразинамид</button></div><div class="quiz-result" id="res9"></div></div></div><div class="consultation-group"><div class="phone-call-card" onclick="toggleSymptom(2)"><div class="phone-icon"><i class="fas fa-phone-alt"></i></div><div class="phone-text"><strong>📞 Входящий звонок...</strong><br><span class="phone-badge">Срочно</span></div></div><div id="symptom2" class="popup-symptom"><div class="quiz-question"><span class="quiz-number">3</span> 👂 «Шум в ушах, снижение слуха, головокружение» — какой препарат?</div><div class="quiz-options"><button class="quiz-opt" data-correct="false" data-qnum="10" onclick="handleFlagAnswer(this,10)">Рифампицин</button><button class="quiz-opt" data-correct="true" data-qnum="10" onclick="handleFlagAnswer(this,10)">Аминогликозиды</button><button class="quiz-opt" data-correct="false" data-qnum="10" onclick="handleFlagAnswer(this,10)">Этамбутол</button></div><div class="quiz-result" id="res10"></div><div class="info-box">📌 Аминогликозиды обладают ототоксичностью и нефротоксичностью</div></div></div><div class="consultation-group"><div class="phone-call-card" onclick="toggleSymptom(3)"><div class="phone-icon"><i class="fas fa-phone-alt"></i></div><div class="phone-text"><strong>📞 Входящий звонок...</strong><br><span class="phone-badge">Срочно</span></div></div><div id="symptom3" class="popup-symptom"><div class="quiz-question"><span class="quiz-number">4</span> 🦴 «Сильная боль в большом пальце ноги, отёк, покраснение» — какой препарат?</div><div class="quiz-options"><button class="quiz-opt" data-correct="false" data-qnum="11" onclick="handleFlagAnswer(this,11)">Рифампицин</button><button class="quiz-opt" data-correct="true" data-qnum="11" onclick="handleFlagAnswer(this,11)">Пиразинамид</button><button class="quiz-opt" data-correct="false" data-qnum="11" onclick="handleFlagAnswer(this,11)">Этамбутол</button></div><div class="quiz-result" id="res11"></div></div></div><div class="consultation-group"><div class="phone-call-card" onclick="toggleSymptom(4)"><div class="phone-icon"><i class="fas fa-phone-alt"></i></div><div class="phone-text"><strong>📞 Входящий звонок...</strong><br><span class="phone-badge">Срочно</span></div></div><div id="symptom4" class="popup-symptom"><div class="quiz-question"><span class="quiz-number">5</span> ❤️ ЭКГ: QT 520 мс. Пациент на бедаквилине + деламаниде + моксифлоксацине. Что делать?</div><div class="quiz-options"><button class="quiz-opt" data-correct="true" data-qnum="12" onclick="handleFlagAnswer(this,12)">Немедленно отменить ВСЕ препараты, удлиняющие QT (бедаквилин, деламанид, моксифлоксацин), проверить K, Mg, ЭКГ-мониторинг. При QTc >500 мс — зона высокого риска torsade de pointes, отмена всех кардиотоксичных препаратов обязательна.</button><button class="quiz-opt" data-correct="false" data-qnum="12" onclick="handleFlagAnswer(this,12)">Продолжить лечение</button><button class="quiz-opt" data-correct="false" data-qnum="12" onclick="handleFlagAnswer(this,12)">Отменить только моксифлоксацин</button></div><div class="quiz-result" id="res12"></div><div class="info-box">⚠️ Ключевой момент: при QTc ≥ 500 мс отменяют ВСЕ препараты, удлиняющие QT. Риск torsade de pointes превышает риск прерывания лечения.</div></div></div><div class="consultation-group"><div class="phone-call-card" onclick="toggleSymptom(5)"><div class="phone-icon"><i class="fas fa-phone-alt"></i></div><div class="phone-text"><strong>📞 Входящий звонок...</strong><br><span class="phone-badge">Срочно</span></div></div><div id="symptom5" class="popup-symptom"><div class="quiz-question"><span class="quiz-number">6</span> 🩸 У пациента развились нейропатия и тромбоцитопения (кровоточивость). Какой препарат отменить?</div><div class="quiz-options"><button class="quiz-opt" data-correct="false" data-qnum="13" onclick="handleFlagAnswer(this,13)">Рифампицин</button><button class="quiz-opt" data-correct="false" data-qnum="13" onclick="handleFlagAnswer(this,13)">Этамбутол</button><button class="quiz-opt" data-correct="true" data-qnum="13" onclick="handleFlagAnswer(this,13)">Линезолид</button></div><div class="quiz-result" id="res13"></div></div></div><button class="next-round-btn" onclick="showRound(4, event)"><i class="fas fa-arrow-right"></i> Перейти к Раунду 4</button></div>
+        <div class="round-content" id="round4"><div class="consultation-group"><div class="phone-call-card" onclick="toggleDiffSymptom(0)"><div class="phone-icon"><i class="fas fa-stethoscope"></i></div><div class="phone-text"><strong>📞 Консультация...</strong><br><span class="phone-badge">Гастроэнтерология</span></div></div><div id="diffSymptom0" class="popup-symptom"><div class="quiz-question"><span class="quiz-number">1</span> 🩺 Пациент жалуется на боли в эпигастрии, изжогу. Гастроскопия: эрозивный гастрит, H.pylori не обнаружен. Что добавить?</div><div class="quiz-options"><div class="quiz-option" onclick="checkDiffAnswer(this,14,'A')">A) Омепразол (ИПП)</div><div class="quiz-option" onclick="checkDiffAnswer(this,14,'B')">B) Отменить рифампицин</div><div class="quiz-option" onclick="checkDiffAnswer(this,14,'C')">C) Антибиотики против H.pylori</div><div class="quiz-option" onclick="checkDiffAnswer(this,14,'D')">D) Заменить все ПТП на парентеральные</div></div><div class="quiz-result" id="res14"></div></div></div><div class="consultation-group"><div class="phone-call-card" onclick="toggleDiffSymptom(1)"><div class="phone-icon"><i class="fas fa-flask"></i></div><div class="phone-text"><strong>📞 Консультация...</strong><br><span class="phone-badge">Гепатология</span></div></div><div id="diffSymptom1" class="popup-symptom"><div class="quiz-question"><span class="quiz-number">2</span> 🩺 АЛТ 120, АСТ 95. Пациент на BPaLM, гепатиты исключены. Что делать?</div><div class="quiz-options"><div class="quiz-option" onclick="checkDiffAnswer(this,15,'A')">A) Немедленно отменить бедаквилин и деламанид</div><div class="quiz-option" onclick="checkDiffAnswer(this,15,'B')">B) Добавить адеметионин или УДХК, продолжить лечение с контролем</div><div class="quiz-option" onclick="checkDiffAnswer(this,15,'C')">C) Перевести на режим ШЛУ</div><div class="quiz-option" onclick="checkDiffAnswer(this,15,'D')">D) Назначить преднизолон</div></div><div class="quiz-result" id="res15"></div></div></div><div class="consultation-group"><div class="phone-call-card" onclick="toggleDiffSymptom(2)"><div class="phone-icon"><i class="fas fa-allergies"></i></div><div class="phone-text"><strong>📞 Консультация...</strong><br><span class="phone-badge">Аллергология</span></div></div><div id="diffSymptom2" class="popup-symptom"><div class="quiz-question"><span class="quiz-number">3</span> 🩺 Сыпь после стирки новым порошком. Что сделать в первую очередь?</div><div class="quiz-options"><div class="quiz-option" onclick="checkDiffAnswer(this,16,'A')">A) Отменить все ПТП</div><div class="quiz-option" onclick="checkDiffAnswer(this,16,'B')">B) Антигистаминные, исключить контакт с аллергеном</div><div class="quiz-option" onclick="checkDiffAnswer(this,16,'C')">C) Заменить рифампицин на рифабутин</div><div class="quiz-option" onclick="checkDiffAnswer(this,16,'D')">D) Глюкокортикостероиды системно</div></div><div class="quiz-result" id="res16"></div></div></div><div class="consultation-group"><div class="phone-call-card" onclick="toggleDiffSymptom(3)"><div class="phone-icon"><i class="fas fa-bone"></i></div><div class="phone-text"><strong>📞 Консультация...</strong><br><span class="phone-badge">Ревматология</span></div></div><div id="diffSymptom3" class="popup-symptom"><div class="quiz-question"><span class="quiz-number">4</span> 🩺 Боли в коленных суставах, утренняя скованность, РФ отрицательный. Причина?</div><div class="quiz-options"><div class="quiz-option" onclick="checkDiffAnswer(this,17,'A')">A) Пиразинамид (гиперурикемия)</div><div class="quiz-option" onclick="checkDiffAnswer(this,17,'B')">B) Ревматоидный артрит</div><div class="quiz-option" onclick="checkDiffAnswer(this,17,'C')">C) Туберкулёзный артрит</div><div class="quiz-option" onclick="checkDiffAnswer(this,17,'D')">D) Реактивный артрит</div></div><div class="quiz-result" id="res17"></div></div></div><div class="consultation-group"><div class="phone-call-card" onclick="toggleDiffSymptom(4)"><div class="phone-icon"><i class="fas fa-heartbeat"></i></div><div class="phone-text"><strong>📞 Консультация...</strong><br><span class="phone-badge">Кардиология</span></div></div><div id="diffSymptom4" class="popup-symptom"><div class="quiz-question"><span class="quiz-number">5</span> 🩺 K+ 3,2 ммоль/л, Mg 0,6 ммоль/л, QT 480 мс. Что в первую очередь?</div><div class="quiz-options"><div class="quiz-option" onclick="checkDiffAnswer(this,18,'A')">A) Отменить бедаквилин и деламанид</div><div class="quiz-option" onclick="checkDiffAnswer(this,18,'B')">B) Коррекция K и Mg (электролиты — первым делом). При сохраняющемся удлинении QT >500 мс — отмена кардиотоксичных препаратов</div><div class="quiz-option" onclick="checkDiffAnswer(this,18,'C')">C) Заменить линезолид на циклосерин</div><div class="quiz-option" onclick="checkDiffAnswer(this,18,'D')">D) Бета-блокаторы</div></div><div class="quiz-result" id="res18"></div><div class="info-box">📌 Гипокалиемия и гипомагниемия — частые причины удлинения QT. Сначала коррекция электролитов, затем оценка ЭКГ.</div></div></div><div class="consultation-group"><div class="phone-call-card" onclick="toggleDiffSymptom(5)"><div class="phone-icon"><i class="fas fa-tint"></i></div><div class="phone-text"><strong>📞 Консультация...</strong><br><span class="phone-badge">Побочный эффект</span></div></div><div id="diffSymptom5" class="popup-symptom"><div class="quiz-question"><span class="quiz-number">6</span> 🩺 Моча оранжево-красного цвета на фоне рифампицина. Что делать?</div><div class="quiz-options"><div class="quiz-option" onclick="checkDiffAnswer(this,19,'A')">A) Госпитализировать</div><div class="quiz-option" onclick="checkDiffAnswer(this,19,'B')">B) Объяснить пациенту, что это норма (окрашивание жидкостей)</div><div class="quiz-option" onclick="checkDiffAnswer(this,19,'C')">C) Заменить рифампицин на рифабутин</div><div class="quiz-option" onclick="checkDiffAnswer(this,19,'D')">D) Анализ мочи на эритроциты</div></div><div class="quiz-result" id="res19"></div></div></div><button class="next-round-btn" onclick="showCongratulations()"><i class="fas fa-trophy"></i> Завершить обучение</button></div>
+    </div>
+
+    <!-- БЛОК ПОЗДРАВЛЕНИЯ -->
+    <div class="congrats-section" id="congratsSection"><div class="congrats-header"><i class="fas fa-graduation-cap"></i> Раунды завершены!</div><div class="congrats-message" id="congratsMessage"></div><div style="font-size:1.1rem;color:var(--text-m);margin-top:0.5rem;">Шкала здоровья пациентов: <strong id="congratsHealth">0</strong>%</div><button class="restart-btn" onclick="restartAll()"><i class="fas fa-redo-alt"></i> Пройти заново</button></div>
+
+    <!-- ВИРТУАЛЬНАЯ АПТЕЧКА -->
+    <div class="section-header"><div class="section-icon"><i class="fas fa-mortar-pestle"></i></div><h2 class="section-title">Виртуальная аптечка</h2></div>
+    <div class="pharmacy-grid">
+        <div class="pharmacy-item" onclick="showDrugModal('Isoniazid')"><div class="pharmacy-icon">H</div><div class="pharmacy-name">Изониазид <small>H</small></div></div>
+        <div class="pharmacy-item" onclick="showDrugModal('Rifampicin')"><div class="pharmacy-icon">R</div><div class="pharmacy-name">Рифампицин <small>R</small></div></div>
+        <div class="pharmacy-item" onclick="showDrugModal('Rifabutin')"><div class="pharmacy-icon">Rfb</div><div class="pharmacy-name">Рифабутин <small>Rfb</small></div></div>
+        <div class="pharmacy-item" onclick="showDrugModal('Rifapentine')"><div class="pharmacy-icon">Rpt</div><div class="pharmacy-name">Рифапентин <small>Rpt</small></div></div>
+        <div class="pharmacy-item" onclick="showDrugModal('Pyrazinamide')"><div class="pharmacy-icon">Z</div><div class="pharmacy-name">Пиразинамид <small>Z</small></div></div>
+        <div class="pharmacy-item" onclick="showDrugModal('Ethambutol')"><div class="pharmacy-icon">E</div><div class="pharmacy-name">Этамбутол <small>E</small></div></div>
+        <div class="pharmacy-item" onclick="showDrugModal('Fluoroquinolones')"><div class="pharmacy-icon">FQ</div><div class="pharmacy-name">Фторхинолоны <small>группа</small></div></div>
+        <div class="pharmacy-item" onclick="showDrugModal('Bedaquiline')"><div class="pharmacy-icon">Bdq</div><div class="pharmacy-name">Бедаквилин <small>Bdq</small></div></div>
+        <div class="pharmacy-item" onclick="showDrugModal('Delamanid')"><div class="pharmacy-icon">Dlm</div><div class="pharmacy-name">Деламанид <small>Dlm</small></div></div>
+        <div class="pharmacy-item" onclick="showDrugModal('Linezolid')"><div class="pharmacy-icon">Lzd</div><div class="pharmacy-name">Линезолид <small>Lzd</small></div></div>
+        <div class="pharmacy-item" onclick="showDrugModal('Cycloserine_Terizidone')"><div class="pharmacy-icon">Cs</div><div class="pharmacy-name">Циклосерин / Теризидон <small>Cs/Trd</small></div></div>
+        <div class="pharmacy-item" onclick="showDrugModal('Clofazimine')"><div class="pharmacy-icon">Cfz</div><div class="pharmacy-name">Клофазимин <small>Cfz</small></div></div>
+        <div class="pharmacy-item" onclick="showDrugModal('Carbapenems')"><div class="pharmacy-icon">IMP</div><div class="pharmacy-name">Карбапенемы <small>IMP/MEM</small></div></div>
+        <div class="pharmacy-item" onclick="showDrugModal('Protionamide_Ethionamide')"><div class="pharmacy-icon">Pto</div><div class="pharmacy-name">Протионамид / Этионамид <small>Pto/Eto</small></div></div>
+        <div class="pharmacy-item" onclick="showDrugModal('Amoxiclav')"><div class="pharmacy-icon">AMC</div><div class="pharmacy-name">Амоксиклав <small>Amx/Clv</small></div></div>
+        <div class="pharmacy-item" onclick="showDrugModal('Pyrhlozon_TPP')"><div class="pharmacy-icon">TPP</div><div class="pharmacy-name">Пирхлозон <small>TPP</small></div></div>
+        <div class="pharmacy-item" onclick="showDrugModal('Amikacin')"><div class="pharmacy-icon">Am</div><div class="pharmacy-name">Амикацин <small>Am</small></div></div>
+    </div>
+
+    <!-- Навигатор по органам-мишеням -->
+    <div class="section-header spaced-top"><div class="section-icon"><i class="fas fa-search"></i></div><h2 class="section-title">Навигатор по органам-мишеням</h2></div>
+    <div class="organ-grid"><div class="organ-card" onclick="toggleOrgan(this,'nerves')"><div class="organ-icon">🧠</div><div class="organ-name">Нервы</div><div class="organ-drugs">Линезолид, Изониазид, Циклосерин</div></div><div class="organ-card" onclick="toggleOrgan(this,'eyes')"><div class="organ-icon">👁</div><div class="organ-name">Глаза</div><div class="organ-drugs">Этамбутол, Линезолид</div></div><div class="organ-card" onclick="toggleOrgan(this,'heart')"><div class="organ-icon">❤️</div><div class="organ-name">Сердце (QT)</div><div class="organ-drugs">Бедаквилин, левофлоксацин, моксифлоксацин, деламанид, клофазимин</div></div><div class="organ-card" onclick="toggleOrgan(this,'joints')"><div class="organ-icon">🦴</div><div class="organ-name">Суставы</div><div class="organ-drugs">Пиразинамид, левофлоксацин, моксифлоксацин</div></div><div class="organ-card" onclick="toggleOrgan(this,'liver')"><div class="organ-icon">🔴</div><div class="organ-name">Печень</div><div class="organ-drugs">Изониазид, рифампицин, пиразинамид, бедаквилин</div></div><div class="organ-card" onclick="toggleOrgan(this,'boneMarrow')"><div class="organ-icon">🩸</div><div class="organ-name">Костный мозг</div><div class="organ-drugs">Линезолид, рифабутин</div></div><div class="organ-card" onclick="toggleOrgan(this,'psych')"><div class="organ-icon">🧠</div><div class="organ-name">Психика</div><div class="organ-drugs">Циклосерин, изониазид, левофлоксацин, моксифлоксацин, деламанид</div></div><div class="organ-card" onclick="toggleOrgan(this,'kidney')"><div class="organ-icon">💧</div><div class="organ-name">Почки</div><div class="organ-drugs">Амикацин, канамицин</div></div><div class="organ-card" onclick="toggleOrgan(this,'ear')"><div class="organ-icon">👂</div><div class="organ-name">Ухо</div><div class="organ-drugs">Амикацин, канамицин</div></div><div class="organ-card" onclick="toggleOrgan(this,'gi')"><div class="organ-icon">🍽️</div><div class="organ-name">ЖКТ</div><div class="organ-drugs">Этионамид, протионамид, ПАСК</div></div><div class="organ-card" onclick="toggleOrgan(this,'thyroid')"><div class="organ-icon">🦋</div><div class="organ-name">Щитовидная железа</div><div class="organ-drugs">Этионамид, протионамид, ПАСК, пирхлозон</div></div><div class="organ-card" onclick="toggleOrgan(this,'skin')"><div class="organ-icon">🌞</div><div class="organ-name">Кожа (фото)</div><div class="organ-drugs">Левофлоксацин, моксифлоксацин, спарфлоксацин, офлоксацин</div></div><div class="organ-card" onclick="toggleOrgan(this,'endocrine')"><div class="organ-icon">⚧</div><div class="organ-name">Эндокринная</div><div class="organ-drugs">Этионамид, протионамид (гипотиреоз, СД, нарушение цикла)</div></div></div>
+    <div class="organ-detail" id="organDetail"></div>
+
+    <div class="modal-overlay" id="modalOverlay"><div class="modal"><div class="modal-header"><span class="modal-title" id="modalTitle">Препарат</span><button class="modal-close" onclick="closeModal()">&times;</button></div><div class="modal-body" id="modalBody"></div></div></div>
+</main>
+<footer><div class="footer-badges"><span><i class="fas fa-file-medical"></i> Клинические рекомендации 2025 </span><span><i class="fas fa-globe"></i> ВОЗ Guidelines</span></div><div class="footer-note">Образовательный материал для медицинских специалистов.</div></footer>
+
+<script>
+// Данные по препаратам для виртуальной аптечки
+const drugData = {
+    Isoniazid: { name: "Изониазид (H)", effects: ["Периферическая нейропатия (при дефиците витамина B6)", "Гепатит (повышение АЛТ/АСТ)", "Судороги", "Депрессия", "Психоз"], action: "Витамин B6 50-100 мг/сут для профилактики нейропатии. Контроль АЛТ/АСТ ежемесячно." },
+    Rifampicin: { name: "Рифампицин (R)", effects: ["Гепатотоксичность", "Оранжевое окрашивание мочи, слёз, пота (безопасно)", "Гриппоподобный синдром", "Тромбоцитопения", "Взаимодействие с АРВТ"], action: "Предупредить об окрашивании жидкостей. Контроль АЛТ/АСТ, ОАК. При АРВТ — замена на рифабутин." },
+    Rifabutin: { name: "Рифабутин (Rfb)", effects: ["Миелосупрессия (лейкопения, тромбоцитопения)", "Увеит (воспаление сосудистой оболочки глаза)", "Меньше взаимодействие с АРВТ"], action: "Контроль ОАК ежемесячно. Осмотр офтальмолога при длительном приёме." },
+    Rifapentine: { name: "Рифапентин (Rpt)", effects: ["Гепатотоксичность", "Оранжевое окрашивание жидкостей", "Гриппоподобный синдром"], action: "Доза 1200 мг/сут в 4-месячном режиме. Контроль АЛТ/АСТ." },
+    Pyrazinamide: { name: "Пиразинамид (Z)", effects: ["Гепатотоксичность", "Гиперурикемия → подагра (боль в 1 плюснефаланговом суставе)", "Артралгии", "Тошнота, рвота"], action: "Контроль АЛТ/АСТ, мочевой кислоты. При гиперурикемии — диета, аллопуринол." },
+    Ethambutol: { name: "Этамбутол (E)", effects: ["⚠️ Неврит зрительного нерва (снижение остроты зрения, нарушение цветовосприятия, сужение полей зрения)", "⚠️ НЕОБРАТИМ при поздней диагностике"], action: "Офтальмолог ДО лечения и каждые 1-1,5 месяца. НЕМЕДЛЕННАЯ ОТМЕНА при первых симптомах!" },
+    Fluoroquinolones: { name: "Фторхинолоны (группа)", effects: ["🔹 Левофлоксацин: удлинение QT, тендинит (разрыв сухожилия), фотосенсибилизация, разрыв аорты, нейропатия, психоз", "🔹 Моксифлоксацин: удлинение QT, тендинит, фотосенсибилизация, внезапная сердечная смерть (при удлинении QT)", "🔹 Спарфлоксацин: ⚠️ выраженная фотосенсибилизация (волдыри, некрозы кожи), удлинение QT", "🔹 Офлоксацин: удлинение QT, фотосенсибилизация, нейропатия"], action: "Избегать инсоляции, использовать SPF 50+ (особенно спарфлоксацин!). ЭКГ контроль. При тендините — отмена, иммобилизация. При QTc >500 мс — отмена всех фторхинолонов." },
+    Bedaquiline: { name: "Бедаквилин (Bdq)", effects: ["Удлинение QT (дозозависимое)", "Гепатотоксичность (повышение АЛТ/АСТ)", "Головная боль, тошнота", "Артралгии"], action: "ЭКГ еженедельно в первый месяц, затем ежемесячно. Контроль АЛТ/АСТ. При QTc >500 мс — отмена." },
+    Delamanid: { name: "Деламанид (Dlm)", effects: ["Удлинение QT", "Тошнота, рвота", "Головная боль, головокружение", "Гипокалиемия", "Психические нарушения (тревога, бессонница)"], action: "ЭКГ ежемесячно, контроль калия, магния. Принимать во время еды." },
+    Linezolid: { name: "Линезолид (Lzd)", effects: ["⚠️ Миелосупрессия (анемия, тромбоцитопения, лейкопения)", "⚠️ Периферическая нейропатия (может быть необратимой)", "Оптическая нейропатия", "Лактат-ацидоз", "Серотониновый синдром"], action: "ОАК ежемесячно. При тромбоцитах <50×10⁹/л — отмена. При нейропатии — отмена. Избегать СИОЗС." },
+    Cycloserine_Terizidone: { name: "Циклосерин / Теризидон (Cs/Trd)", effects: ["Психоз, депрессия, суицидальные мысли", "Головная боль, головокружение", "Судороги", "Периферическая нейропатия"], action: "Консультация психиатра перед назначением. Пиридоксин 50-100 мг/сут. При психозе — отмена." },
+    Clofazimine: { name: "Клофазимин (Cfz)", effects: ["Удлинение QT", "Обратимая пигментация кожи (красно-коричневая)", "Сухость кожи, ихтиоз", "Эозинофильная энтеропатия (боль в животе, диарея)"], action: "Предупредить об изменении цвета кожи. ЭКГ контроль." },
+    Carbapenems: { name: "Карбапенемы (Имипенем/циластатин + Меропенем)", effects: ["Имипенем/циластатин: судороги, тошнота, диарея", "Меропенем: тромбоцитопения, гепатит, тошнота", "Оба: аллергические реакции, псевдомембранозный колит"], action: "Коррекция дозы при ХБП. Назначать с клавулановой кислотой. Контроль ОАК, АЛТ/АСТ." },
+    Protionamide_Ethionamide: { name: "Протионамид / Этионамид (Pto/Eto)", effects: ["🔹 Эндокринные: гипотиреоз (контроль ТТГ), сахарный диабет (гипергликемия), нарушение менструального цикла", "🔹 ЖКТ: тошнота, рвота, металлический вкус, гепатит", "🔹 Неврологические: периферическая нейропатия, психоз"], action: "Контроль ТТГ каждые 2 мес, контроль глюкозы крови. Принимать на ночь, с пищей. Гепатопротекторы." },
+    Amoxiclav: { name: "Амоксиклав (Амоксициллин + клавулановая кислота)", effects: ["Диарея, псевдомембранозный колит", "Тошнота, рвота", "Кандидоз", "Гепатит"], action: "Принимать в начале еды. Пробиотики. При диарее — исключить Cl.difficile." },
+    Pyrhlozon_TPP: { name: "Пирхлозон (TPP) — тиоуреидоиминометилпиридиния перхлорат", effects: ["Гипотиреоз (блокирует захват йода щитовидной железой)", "Головокружение, сонливость", "Тошнота, рвота", "Аллергические реакции (сыпь, лихорадка)", "Гепатит"], action: "Контроль ТТГ каждые 2 месяца. Принимать на ночь. При гипотиреозе — заместительная терапия левотироксином." },
+    Amikacin: { name: "Амикацин (Am)", effects: ["⚠️ Ототоксичность (необратимое снижение слуха, шум в ушах)", "⚠️ Вестибулотоксичность (головокружение, нистагм)", "⚠️ Нефротоксичность (повышение креатинина, ОПП)"], action: "Аудиометрия до лечения и ежемесячно. Контроль креатинина. Питьевой режим. При симптомах — отмена." }
+};
+
+function showDrugModal(id) { const drug = drugData[id]; if (!drug) return; document.getElementById("modalTitle").innerHTML = drug.name; let html = '<div><strong><i class="fas fa-exclamation-triangle"></i> Побочные эффекты:</strong><ul>'; drug.effects.forEach(e => html += '<li>' + e + '</li>'); html += '</ul></div><div style="margin-top:1rem;"><strong><i class="fas fa-hand-holding-medical"></i> Что делать:</strong><p>' + drug.action + '</p></div>'; document.getElementById("modalBody").innerHTML = html; document.getElementById("modalOverlay").classList.add("active"); }
+function closeModal() { document.getElementById("modalOverlay").classList.remove("active"); }
+document.getElementById("modalOverlay").addEventListener("click", function(e) { if (e.target === this) closeModal(); });
+
+// Логика игр и тестов
+const SIMULATOR_QUESTION_COUNT = 20;
+const HEALTH_PER_ANSWER = 100 / SIMULATOR_QUESTION_COUNT;
+const quizAnswers = ["A","A","A","B","C","A","B","A"];
+const diffAnswers = ["A","B","B","A","B","B"];
+
+let health = 0;
+let gameStates = { game1: { correct: 0, total: 4 }, game2: { correct: 0, total: 5 }, game3: { correct: 0, total: 4 }, game4: { correct: 0, total: 3 }, game5: { correct: 0, total: 5 } };
+let quizAnswered = [false, false, false, false, false, false, false, false];
+let quizCorrect = [false, false, false, false, false, false, false, false];
+let diffAnswered = [false, false, false, false, false, false];
+let diffCorrect = [false, false, false, false, false, false];
+let flagAnswered = [false, false, false, false, false, false];
+let flagCorrect = [false, false, false, false, false, false];
+
+function recalcHealth() {
+    let correct = 0;
+    quizCorrect.forEach((ok, i) => { if (quizAnswered[i] && ok) correct++; });
+    flagCorrect.forEach((ok, i) => { if (flagAnswered[i] && ok) correct++; });
+    diffCorrect.forEach((ok, i) => { if (diffAnswered[i] && ok) correct++; });
+    health = Math.min(100, Math.round(correct * HEALTH_PER_ANSWER));
+    document.getElementById("healthVal").innerText = health;
+    document.getElementById("healthFill").style.width = health + "%";
+}
+function getRoundResultMessage() {
+    if (health > 80) return "Отличная работа, доктор!";
+    if (health >= 50) return "Неплохо, но можно лучше";
+    return "Вам бы самому подлечиться!";
+}
+function showCongratulations() {
+    recalcHealth();
+    const congrats = document.getElementById("congratsSection");
+    if (congrats.style.display === "block") return;
+    document.getElementById("congratsMessage").innerHTML = "<strong style=\"font-size:1.4rem;color:var(--primary);\">" + getRoundResultMessage() + "</strong><br><br>Вы прошли все 4 раунда клинического симулятора.";
+    document.getElementById("congratsHealth").textContent = health;
+    congrats.style.display = "block";
+    congrats.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+function toggleAcc(trigger) { trigger.classList.toggle("open"); trigger.nextElementSibling.classList.toggle("open"); }
+function showRound(num, evt) {
+    if (evt) { evt.preventDefault(); evt.currentTarget?.blur(); }
+    document.querySelectorAll(".round-btn").forEach((btn, i) => btn.classList.toggle("active", i === num - 1));
+    document.querySelectorAll(".round-content").forEach((c, i) => c.classList.toggle("active", i === num - 1));
+    requestAnimationFrame(() => {
+        const simulator = document.querySelector(".simulator-container");
+        const healthBar = document.querySelector(".health-bar-wrap");
+        if (!simulator) return;
+        const top = simulator.getBoundingClientRect().top + window.scrollY - (healthBar ? healthBar.offsetHeight : 0) - 12;
+        window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    });
+}
+function checkQuizAnswer(option, qNum, answer) {
+    if (quizAnswered[qNum]) return;
+    quizAnswered[qNum] = true;
+    const ok = quizAnswers[qNum] === answer;
+    quizCorrect[qNum] = ok;
+    option.classList.add(ok ? "correct" : "incorrect");
+    recalcHealth();
+    const result = document.getElementById("res"+qNum);
+    result.classList.add("show", ok ? "correct" : "incorrect");
+    result.innerHTML = ok ? "✅ Правильно!" : "❌ Неправильно. Правильный ответ: " + quizAnswers[qNum];
+}
+function checkDiffAnswer(option, qNum, answer) {
+    const idx = qNum - 14;
+    if (diffAnswered[idx]) return;
+    diffAnswered[idx] = true;
+    const ok = diffAnswers[idx] === answer;
+    diffCorrect[idx] = ok;
+    option.classList.add(ok ? "correct" : "incorrect");
+    recalcHealth();
+    const result = document.getElementById("res"+qNum);
+    result.classList.add("show", ok ? "correct" : "incorrect");
+    result.innerHTML = ok ? "✅ Правильно!" : "❌ Неправильно. Правильный ответ: " + diffAnswers[idx];
+}
+function handleFlagAnswer(btn, qNum) {
+    const idx = qNum - 8;
+    if (flagAnswered[idx]) return;
+    flagAnswered[idx] = true;
+    const ok = btn.dataset.correct === "true";
+    flagCorrect[idx] = ok;
+    btn.closest(".popup-symptom").querySelectorAll(".quiz-opt").forEach(opt => opt.style.pointerEvents = "none");
+    btn.classList.add(ok ? "correct" : "incorrect");
+    recalcHealth();
+    const res = document.getElementById("res"+qNum);
+    const texts = ["Этамбутол — неврит зрительного нерва. Немедленная отмена!","Изониазид — периферическая нейропатия. Добавить B6!","Аминогликозиды — ототоксичность. Отмена!","Пиразинамид — гиперурикемия. Контроль мочевой кислоты.","QT >500 мс — отмена всех QT-препаратов, K, Mg, ЭКГ.","Линезолид — миелосупрессия + нейропатия. Отмена!"];
+    res.classList.add("show", ok ? "correct" : "incorrect");
+    res.innerHTML = (ok ? "✅ " : "❌ ") + texts[idx];
+}
+function toggleSymptom(idx) { document.getElementById("symptom"+idx).classList.toggle("show"); }
+function toggleDiffSymptom(idx) { document.getElementById("diffSymptom"+idx).classList.toggle("show"); }
+function toggleOrgan(card, organ) {
+    document.querySelectorAll(".organ-card").forEach(c=>c.classList.remove("active"));
+    card.classList.add("active");
+    const details = {
+        nerves: { title:"🧠 Поражение нервной системы", content:"<strong>Линезолид:</strong> периферическая нейропатия (необратимая) — отмена<br><strong>Изониазид:</strong> нейропатия (профилактика B6)<br><strong>Циклосерин:</strong> психоз, судороги" },
+        eyes: { title:"👁 Поражение глаз", content:"<strong>Этамбутол:</strong> ⚠️ Неврит зрительного нерва — НЕМЕДЛЕННАЯ ОТМЕНА!" },
+        heart: { title:"❤️ Кардиотоксичность (QT)", content:"<strong>Бедаквилин, деламанид, клофазимин, левофлоксацин, моксифлоксацин:</strong> удлинение QT. При QT >500 мс — отмена ВСЕХ!" },
+        joints: { title:"🦴 Суставы", content:"<strong>Пиразинамид:</strong> гиперурикемия → подагра.<br><strong>Фторхинолоны:</strong> тендинит, разрыв сухожилия" },
+        liver: { title:"🔴 Печень", content:"<strong>Изониазид, Рифампицин, Пиразинамид, Бедаквилин:</strong> контроль АЛТ" },
+        boneMarrow: { title:"🩸 Костный мозг", content:"<strong>Линезолид:</strong> миелосупрессия, ОАК ежемесячно.<br><strong>Рифабутин:</strong> лейкопения" },
+        psych: { title:"🧠 Психика", content:"<strong>Циклосерин:</strong> психоз, депрессия.<br><strong>Изониазид, левофлоксацин, моксифлоксацин, деламанид:</strong> тревога, бессонница" },
+        kidney: { title:"💧 Почки", content:"<strong>Амикацин, Канамицин:</strong> нефротоксичность" },
+        ear: { title:"👂 Ухо", content:"<strong>Амикацин, Канамицин:</strong> ототоксичность" },
+        gi: { title:"🍽️ ЖКТ", content:"<strong>Этионамид, Протионамид, ПАСК:</strong> тошнота, гастрит" },
+        thyroid: { title:"🦋 Щитовидная железа", content:"<strong>Этионамид, Протионамид, ПАСК, Пирхлозон:</strong> гипотиреоз. Контроль ТТГ" },
+        skin: { title:"🌞 Фотосенсибилизация", content:"<strong>Спарфлоксацин:</strong> волдыри, некрозы! SPF 50+<br>Другие фторхинолоны — средняя степень" },
+        endocrine: { title:"⚧ Эндокринные", content:"<strong>Этионамид, Протионамид:</strong> гипотиреоз, гипергликемия, нарушение цикла" }
+    };
+    let d = details[organ];
+    if(d) document.getElementById("organDetail").innerHTML = `<h4 style="color:var(--primary);">${d.title}</h4><div>${d.content}</div><div style="background:#fff3e0; padding:0.75rem; margin-top:1rem;">⚠️ При появлении симптомов — коррекция или отмена</div>`;
+    document.getElementById("organDetail").style.display = "block";
+}
+function shuffleArray(arr) { for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];} return arr; }
+function initGame(containerId, gameData) { const container = document.getElementById(containerId + "Cards"); if(!container) return; container.innerHTML = ""; shuffleArray(gameData).forEach(item => { const card = document.createElement("div"); card.className = "game-drug-card"; card.textContent = item.name; card.setAttribute("data-correct", item.correct ? "true" : "false"); if(item.reason) card.setAttribute("data-reason", item.reason); card.onclick = function() { selectGameCard(this, containerId); }; container.appendChild(card); }); }
+function selectGameCard(card, gameId) { if(card.classList.contains("correct")||card.classList.contains("wrong")) return; const isCorrect = card.dataset.correct === "true"; if(isCorrect) { card.classList.add("correct"); gameStates[gameId].correct++; if(gameStates[gameId].correct === gameStates[gameId].total) { const fb = document.getElementById(gameId + "Feedback"); fb.className = "game-feedback show correct"; fb.innerHTML = '<i class="fas fa-check-circle"></i> Верно! Режим собран.'; } } else { card.classList.add("wrong"); const fb = document.getElementById(gameId + "Feedback"); fb.className = "game-feedback show wrong"; fb.innerHTML = '<i class="fas fa-times-circle"></i> ' + (card.dataset.reason || "Неверно"); setTimeout(() => card.classList.remove("wrong"), 1500); } }
+const game1Data = [{name:"Изониазид",correct:true},{name:"Рифампицин",correct:true},{name:"Пиразинамид",correct:true},{name:"Этамбутол",correct:true},{name:"Левофлоксацин",correct:false,reason:"Не нужен при чувствительном ТБ"}];
+const game2Data = [{name:"Рифампицин",correct:true},{name:"Пиразинамид",correct:true},{name:"Этамбутол",correct:true},{name:"Левофлоксацин",correct:true},{name:"Изониазид",correct:false,reason:"Изониазид неэффективен при устойчивости"},{name:"Амикацин",correct:false,reason:"Аминогликозиды не входят в режим при H-резистентности"}];
+const game3Data = [{name:"Бедаквилин",correct:true},{name:"Деламанид",correct:true},{name:"Линезолид",correct:true},{name:"Моксифлоксацин",correct:true},{name:"Рифампицин",correct:false,reason:"Рифампицин неэффективен при МЛУ"}];
+const game4Data = [{name:"Бедаквилин",correct:true},{name:"Деламанид",correct:true},{name:"Линезолид",correct:true},{name:"Моксифлоксацин",correct:false,reason:"Фторхинолоны неэффективны при пре-ШЛУ"}];
+const game5Data = [{name:"Линезолид",correct:true},{name:"Циклосерин",correct:true},{name:"Деламанид",correct:true},{name:"Клофазимин",correct:true},{name:"Пиразинамид",correct:true},{name:"Бедаквилин",correct:false,reason:"Бедаквилин неэффективен при устойчивости"}];
+function restartAll() { location.reload(); }
+document.addEventListener("DOMContentLoaded", function() { initGame("game1", game1Data); initGame("game2", game2Data); initGame("game3", game3Data); initGame("game4", game4Data); initGame("game5", game5Data); document.querySelector(".accordion-trigger")?.click(); });
+</script>
+</body>
+</html>
